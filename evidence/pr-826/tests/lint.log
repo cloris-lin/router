@@ -1,0 +1,9 @@
+rustc 1.95.0 (59807616e 2026-04-14)
+clippy 0.1.95 (59807616e1 2026-04-14)
+fmt PASS
+test mark PASS
+typos PASS
+    Blocking waiting for file lock on build directory
+    Checking vllm_router_rs v0.1.18+1 (<workspace>/stable)
+    Finished `dev` profile [unoptimized] target(s) in 1m 28s
+Clippy PASS

@@ -1,0 +1,18 @@
+mode      opening  seed   win2    win3    win4  post-sum
+base      distinct 1     473792  537280  545952   1557024
+base      distinct 2     504576  502784  507904   1515264
+candidate distinct 1     259552  138048  102240    499840
+candidate distinct 2     224960   90368   87424    402752
+fixed     distinct 1     212832   84800   76800    374432
+fixed     distinct 2     240288   84800   86400    411488
+revised   distinct 1     259552  138048  102240    499840
+revised   distinct 2     224960   90368   87424    402752
+base      shared   1     174336  162528  182368    519232
+base      shared   2     160672  163424  134016    458112
+candidate shared   1     164992   89696   76800    331488
+candidate shared   2     171104   82752   76800    330656
+fixed     shared   1     468288  423136  432448   1323872
+fixed     shared   2     300416  315200  283136    898752
+revised   shared   1     256192   92928   76800    425920
+revised   shared   2     258720  148128  104704    511552
+PASS. All 96,000 requests, 80 windows and reported prefill totals match.

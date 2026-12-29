@@ -1,0 +1,45 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized] target(s) in 1m 17s
+     Running unittests src/lib.rs (target/debug/build/vllm_router_rs/cdb74bdedb54d798/out/vllm_router_rs-cdb74bdedb54d798)
+
+running 24 tests
+test policies::cache_aware::tests::cache_identity_scopes_share_budget_without_sharing_prefix_credit ... ok
+test policies::cache_aware::tests::content_keys_distinguish_misses_and_reusable_prefixes ... ok
+test policies::cache_aware::tests::concurrent_cold_reservations_observe_each_other ... ok
+test policies::cache_aware::tests::discovered_pools_use_all_effective_batch_prompts_without_initialization ... ok
+test policies::cache_aware::tests::incomplete_effective_inputs_do_not_claim_a_prefix_hit ... ok
+test policies::cache_aware::tests::initial_placement_combines_affinity_and_headroom_without_mutation ... ok
+test policies::cache_aware::tests::equal_prefix_matches_spread_ties_and_keep_the_match ... ok
+test policies::cache_aware::tests::literal_token_ids_prefix_keeps_cache_affinity ... ok
+test policies::cache_aware::tests::least_load_ties_spread_without_letting_a_busier_worker_win ... ok
+test policies::cache_aware::tests::long_chat_text_does_not_treat_a_shared_opening_as_a_full_match ... ok
+test policies::cache_aware::tests::no_worker_available_after_preparing_a_prefix ... ok
+test policies::cache_aware::tests::only_common_single_long_matches_can_move ... ok
+test policies::cache_aware::tests::prepared_affinity_rechecks_worker_eligibility_and_cold_load ... ok
+test policies::cache_aware::tests::record_prompt_leaves_the_prefix_on_a_worker_chosen_elsewhere ... ok
+test policies::cache_aware::tests::reservation_commits_under_pool_lock_and_preserves_sentinel_load ... ok
+test policies::cache_aware::tests::scale_out_reuses_long_prefixes_across_windows ... FAILED
+test policies::cache_aware::tests::shared_policy_does_not_share_pool_admission_locks ... ok
+test policies::cache_aware::tests::test_cache_aware_with_balanced_load ... ok
+test policies::cache_aware::tests::test_cache_aware_with_imbalanced_load ... ok
+test policies::cache_aware::tests::test_cache_aware_worker_removal ... ok
+test policies::cache_aware::tests::unhealthy_worker_load_does_not_disable_cache_affinity ... ok
+test policies::cache_aware::tests::unhealthy_worker_load_does_not_disable_reserved_cache_affinity ... ok
+test policies::cache_aware::tests::uninitialized_model_without_routing_text_selects_and_builds_tree ... ok
+test policies::cache_aware::tests::long_sessions_balance_shared_opening_and_reuse_their_full_history ... ok
+
+failures:
+
+---- policies::cache_aware::tests::scale_out_reuses_long_prefixes_across_windows stdout ----
+
+thread 'policies::cache_aware::tests::scale_out_reuses_long_prefixes_across_windows' (68) panicked at src/policies/cache_aware.rs:1387:13:
+no prefixes assigned to worker 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    policies::cache_aware::tests::scale_out_reuses_long_prefixes_across_windows
+
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 2157 filtered out; finished in 1.13s
+
+error: test failed, to rerun pass `--lib`

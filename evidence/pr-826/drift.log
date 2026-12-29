@@ -1,0 +1,64 @@
+mode: base
+identical len=2048 selected=w0 rate=0.750000 best=0.750000 unmatched=512 key=None
+identical len=2048 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+identical len=2048 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+identical len=2048 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+identical workers=[0, 0, 0, 0] total_unmatched=512
+growing   len=1536 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+growing   len=2560 selected=w0 rate=0.600000 best=0.600000 unmatched=1024 key=None
+growing   len=3072 selected=w0 rate=0.833333 best=0.833333 unmatched=512 key=None
+growing   len=3072 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+growing   workers=[0, 0, 0, 0] total_unmatched=1536
+narrow    len=1536 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+narrow    len=2560 selected=w0 rate=0.600000 best=0.600000 unmatched=1024 key=None
+narrow    len=3072 selected=w0 rate=0.833333 best=0.833333 unmatched=512 key=None
+narrow    len=3072 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+narrow    workers=[0, 0, 0, 0] total_unmatched=1536
+mode: candidate
+identical len=2048 selected=w1 rate=0.000000 best=0.750000 unmatched=2048 key=Some(5388214385350527833)
+identical len=2048 selected=w2 rate=0.000000 best=1.000000 unmatched=2048 key=Some(14777668722291524511)
+identical len=2048 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical len=2048 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical workers=[1, 2, 2, 2] total_unmatched=4096
+growing   len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+growing   len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+growing   len=3072 selected=w2 rate=0.000000 best=0.833333 unmatched=3072 key=Some(14777668722291524511)
+growing   len=3072 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+growing   workers=[1, 1, 2, 2] total_unmatched=5632
+narrow    len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+narrow    len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+narrow    len=3072 selected=w2 rate=0.000000 best=0.833333 unmatched=3072 key=Some(14777668722291524511)
+narrow    len=3072 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+narrow    workers=[1, 1, 2, 2] total_unmatched=5632
+mode: fixed
+identical len=2048 selected=w1 rate=0.000000 best=0.750000 unmatched=2048 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+identical workers=[1, 1, 1, 1] total_unmatched=2048
+growing   len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+growing   len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+growing   len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(5388214385350527833)
+growing   len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+growing   workers=[1, 1, 1, 1] total_unmatched=3072
+narrow    len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+narrow    len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+narrow    len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(5388214385350527833)
+narrow    len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+narrow    workers=[1, 1, 1, 1] total_unmatched=3072
+mode: revised
+identical len=2048 selected=w1 rate=0.000000 best=0.750000 unmatched=2048 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical workers=[1, 1, 1, 1] total_unmatched=2048
+growing   len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+growing   len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+growing   len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(14777668722291524511)
+growing   len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+growing   workers=[1, 1, 1, 1] total_unmatched=3072
+narrow    len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+narrow    len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+narrow    len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(14777668722291524511)
+narrow    len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+narrow    workers=[1, 1, 1, 1] total_unmatched=3072

@@ -1,0 +1,166 @@
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+mode: base
+identical len=2048 selected=w0 rate=0.750000 best=0.750000 unmatched=512 key=None
+identical len=2048 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+identical len=2048 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+identical len=2048 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+identical workers=[0, 0, 0, 0] total_unmatched=512
+growing   len=1536 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+growing   len=2560 selected=w0 rate=0.600000 best=0.600000 unmatched=1024 key=None
+growing   len=3072 selected=w0 rate=0.833333 best=0.833333 unmatched=512 key=None
+growing   len=3072 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+growing   workers=[0, 0, 0, 0] total_unmatched=1536
+narrow    len=1536 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+narrow    len=2560 selected=w0 rate=0.600000 best=0.600000 unmatched=1024 key=None
+narrow    len=3072 selected=w0 rate=0.833333 best=0.833333 unmatched=512 key=None
+narrow    len=3072 selected=w0 rate=1.000000 best=1.000000 unmatched=0 key=None
+narrow    workers=[0, 0, 0, 0] total_unmatched=1536
+mode: candidate
+identical len=2048 selected=w1 rate=0.000000 best=0.750000 unmatched=2048 key=Some(5388214385350527833)
+identical len=2048 selected=w2 rate=0.000000 best=1.000000 unmatched=2048 key=Some(14777668722291524511)
+identical len=2048 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical len=2048 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical workers=[1, 2, 2, 2] total_unmatched=4096
+growing   len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+growing   len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+growing   len=3072 selected=w2 rate=0.000000 best=0.833333 unmatched=3072 key=Some(14777668722291524511)
+growing   len=3072 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+growing   workers=[1, 1, 2, 2] total_unmatched=5632
+narrow    len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+narrow    len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+narrow    len=3072 selected=w2 rate=0.000000 best=0.833333 unmatched=3072 key=Some(14777668722291524511)
+narrow    len=3072 selected=w2 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+narrow    workers=[1, 1, 2, 2] total_unmatched=5632
+mode: fixed
+identical len=2048 selected=w1 rate=0.000000 best=0.750000 unmatched=2048 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+identical workers=[1, 1, 1, 1] total_unmatched=2048
+growing   len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+growing   len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+growing   len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(5388214385350527833)
+growing   len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+growing   workers=[1, 1, 1, 1] total_unmatched=3072
+narrow    len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+narrow    len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+narrow    len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(5388214385350527833)
+narrow    len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(5388214385350527833)
+narrow    workers=[1, 1, 1, 1] total_unmatched=3072
+mode: revised
+identical len=2048 selected=w1 rate=0.000000 best=0.750000 unmatched=2048 key=Some(5388214385350527833)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical len=2048 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(14777668722291524511)
+identical workers=[1, 1, 1, 1] total_unmatched=2048
+growing   len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+growing   len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+growing   len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(14777668722291524511)
+growing   len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+growing   workers=[1, 1, 1, 1] total_unmatched=3072
+narrow    len=1536 selected=w1 rate=0.000000 best=1.000000 unmatched=1536 key=Some(5388214385350527833)
+narrow    len=2560 selected=w1 rate=0.600000 best=0.600000 unmatched=1024 key=Some(5388214385350527833)
+narrow    len=3072 selected=w1 rate=0.833333 best=0.833333 unmatched=512 key=Some(14777668722291524511)
+narrow    len=3072 selected=w1 rate=1.000000 best=1.000000 unmatched=0 key=Some(13940715989986666395)
+narrow    workers=[1, 1, 1, 1] total_unmatched=3072
+mode: base seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 613824
+window 1: worker counts [731, 469, 0, 0], prefill 488352
+window 2: worker counts [686, 514, 0, 0], prefill 473792
+window 3: worker counts [691, 509, 0, 0], prefill 537280
+window 4: worker counts [685, 515, 0, 0], prefill 545952
+mode: base seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 607424
+window 1: worker counts [698, 502, 0, 0], prefill 512512
+window 2: worker counts [717, 483, 0, 0], prefill 504576
+window 3: worker counts [696, 504, 0, 0], prefill 502784
+window 4: worker counts [706, 494, 0, 0], prefill 507904
+mode: candidate seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 613824
+window 1: worker counts [731, 469, 0, 0], prefill 488352
+window 2: worker counts [261, 567, 131, 241], prefill 259552
+window 3: worker counts [377, 451, 111, 261], prefill 138048
+window 4: worker counts [392, 408, 115, 285], prefill 102240
+mode: candidate seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 607424
+window 1: worker counts [698, 502, 0, 0], prefill 512512
+window 2: worker counts [202, 198, 269, 531], prefill 224960
+window 3: worker counts [205, 195, 269, 531], prefill 90368
+window 4: worker counts [194, 183, 229, 594], prefill 87424
+mode: fixed seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 613824
+window 1: worker counts [731, 469, 0, 0], prefill 488352
+window 2: worker counts [139, 496, 266, 299], prefill 212832
+window 3: worker counts [184, 451, 244, 321], prefill 84800
+window 4: worker counts [207, 415, 247, 331], prefill 76800
+mode: fixed seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 607424
+window 1: worker counts [698, 502, 0, 0], prefill 512512
+window 2: worker counts [115, 606, 141, 338], prefill 240288
+window 3: worker counts [141, 565, 130, 364], prefill 84800
+window 4: worker counts [164, 548, 130, 358], prefill 86400
+mode: revised seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 613824
+window 1: worker counts [731, 469, 0, 0], prefill 488352
+window 2: worker counts [261, 567, 131, 241], prefill 259552
+window 3: worker counts [377, 451, 111, 261], prefill 138048
+window 4: worker counts [392, 408, 115, 285], prefill 102240
+mode: revised seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 607424
+window 1: worker counts [698, 502, 0, 0], prefill 512512
+window 2: worker counts [202, 198, 269, 531], prefill 224960
+window 3: worker counts [205, 195, 269, 531], prefill 90368
+window 4: worker counts [194, 183, 229, 594], prefill 87424
+mode: base seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [686, 514, 0, 0], prefill 174336
+window 3: worker counts [691, 509, 0, 0], prefill 162528
+window 4: worker counts [685, 515, 0, 0], prefill 182368
+mode: base seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [717, 483, 0, 0], prefill 160672
+window 3: worker counts [696, 504, 0, 0], prefill 163424
+window 4: worker counts [706, 494, 0, 0], prefill 134016
+mode: candidate seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [167, 553, 81, 399], prefill 164992
+window 3: worker counts [260, 494, 72, 374], prefill 89696
+window 4: worker counts [254, 483, 72, 391], prefill 76800
+mode: candidate seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [188, 410, 153, 449], prefill 171104
+window 3: worker counts [286, 319, 149, 446], prefill 82752
+window 4: worker counts [349, 270, 118, 463], prefill 76800
+mode: fixed seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [157, 1043, 0, 0], prefill 468288
+window 3: worker counts [142, 1058, 0, 0], prefill 423136
+window 4: worker counts [168, 1032, 0, 0], prefill 432448
+mode: fixed seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [267, 933, 0, 0], prefill 300416
+window 3: worker counts [260, 940, 0, 0], prefill 315200
+window 4: worker counts [279, 921, 0, 0], prefill 283136
+mode: revised seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [200, 707, 48, 245], prefill 256192
+window 3: worker counts [269, 486, 72, 373], prefill 92928
+window 4: worker counts [254, 483, 72, 391], prefill 76800
+mode: revised seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [248, 526, 62, 364], prefill 258720
+window 3: worker counts [344, 420, 72, 364], prefill 148128
+window 4: worker counts [355, 355, 100, 390], prefill 104704
+PASS. Both input digests, twelve drift traces and all 80 windows match.
