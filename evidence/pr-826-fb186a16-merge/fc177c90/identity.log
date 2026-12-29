@@ -1,0 +1,11 @@
+main update fc177c90a15ff82c53d176a9a2b9aeacbd32ad2f ['src/backend/grpc.rs', 'src/backend/mod.rs']
+PR head fb186a169609db7edbb9973a5d0b363d86798dd0
+merge base 6e43dd58e1a12ebe499f684b245a9eaffb5614c4
+local three-way merge a0f9c80c0649432f38e4069fed3a29cae334d423
+docs/load_balancing/README.md |  12 +-
+ src/policies/cache_aware.rs   | 541 +++++++++++++++++++++++++++++++++++++++++-
+ src/policies/regular.rs       |  65 +++++
+ src/routers/http/router.rs    |   9 +-
+ 4 files changed, 614 insertions(+), 13 deletions(-)
+Cargo.lock 88dd9a1e06dc64aea6f04d6691664dc49b3982c6
+Files 799

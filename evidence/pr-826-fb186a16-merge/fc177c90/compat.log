@@ -1,0 +1,11 @@
+   Compiling vllm_router_rs v0.1.18+1 (router)
+    Finished `test` profile [unoptimized] target(s) in 51.55s
+     Running tests/rust/cache_aware_backward_compat_test.rs (target/debug/build/vllm_router_rs/1470a1752794d2ac/out/cache_aware_backward_compat_test-1470a1752794d2ac)
+
+running 3 tests
+test test_mixed_model_ids ... ok
+test test_backward_compatibility_with_empty_model_id ... ok
+test test_remove_worker_by_url_backward_compat ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

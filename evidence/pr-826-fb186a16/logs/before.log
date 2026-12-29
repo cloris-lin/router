@@ -1,0 +1,46 @@
+    Blocking waiting for file lock on build directory
+   Compiling vllm_router_rs v0.1.18+1 (router)
+    Finished `test` profile [unoptimized] target(s) in 1m 49s
+     Running unittests src/lib.rs (target/debug/build/vllm_router_rs/cdb74bdedb54d798/out/vllm_router_rs-cdb74bdedb54d798)
+
+running 4 tests
+test policies::cache_aware::tests::review_826_equal_matches_respect_outstanding_load ... in flight 8: [0, 8]
+in flight 32: [0, 32]
+in flight 66: [17, 49]
+
+thread 'policies::cache_aware::tests::review_826_equal_matches_respect_outstanding_load' (52) panicked at src/policies/cache_aware.rs:2133:9:
+assertion `left == right` failed
+  left: [17, 49]
+ right: [33, 33]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test policies::cache_aware::tests::review_826_first_move_with_similar_histories ... scale-out: [[20, 20, 0, 0], [20, 20, 0, 0], [20, 20, 0, 0]]
+
+thread 'policies::cache_aware::tests::review_826_first_move_with_similar_histories' (53) panicked at src/policies/cache_aware.rs:2084:9:
+assertion failed: rounds.iter().all(|p| p[2] > 0 && p[3] > 0)
+FAILED
+test policies::cache_aware::tests::review_826_losing_longest_match_respects_minimum ... health change: [0, 13, 19]
+
+thread 'policies::cache_aware::tests::review_826_losing_longest_match_respects_minimum' (54) panicked at src/policies/cache_aware.rs:2111:9:
+assertion `left == right` failed
+  left: [0, 13, 19]
+ right: [0, 32, 0]
+FAILED
+test policies::regular::tests::review_826_cache_retry_excludes_failed_worker_until_exhaustion ... 
+thread 'policies::regular::tests::review_826_cache_retry_excludes_failed_worker_until_exhaustion' (55) panicked at src/policies/regular.rs:367:9:
+assertion `left != right` failed
+  left: "http://w1:8000"
+ right: "http://w1:8000"
+FAILED
+
+failures:
+
+failures:
+    policies::cache_aware::tests::review_826_equal_matches_respect_outstanding_load
+    policies::cache_aware::tests::review_826_first_move_with_similar_histories
+    policies::cache_aware::tests::review_826_losing_longest_match_respects_minimum
+    policies::regular::tests::review_826_cache_retry_excludes_failed_worker_until_exhaustion
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 2185 filtered out; finished in 0.21s
+
+error: test failed, to rerun pass `--lib`

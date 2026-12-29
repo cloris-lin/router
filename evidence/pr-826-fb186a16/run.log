@@ -1,0 +1,40 @@
+before.log
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 2185 filtered out; finished in 0.21s
+branch.policy
+test result: ok. 213 passed; 0 failed; 1 ignored; 0 measured; 1978 filtered out; finished in 2.44s
+branch.router
+test result: ok. 173 passed; 0 failed; 0 ignored; 0 measured; 2019 filtered out; finished in 34.06s
+branch.focus
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 2153 filtered out; finished in 1.65s
+
+rustc 1.95.0 (59807616e 2026-04-14)
+clippy 0.1.95 (59807616e1 2026-04-14)
+formatting passed
+test marks passed
+typos passed
+   Compiling pyo3-build-config v0.26.0
+   Compiling pyo3-macros-backend v0.26.0
+   Compiling pyo3-ffi v0.26.0
+   Compiling pyo3 v0.26.0
+   Compiling pyo3-macros v0.26.0
+    Checking vllm_router_rs v0.1.18+1 (branch)
+    Finished `dev` profile [unoptimized] target(s) in 1m 14s
+
+Scale-out [[7, 11, 13, 9], [7, 11, 13, 9], [7, 11, 13, 9]]
+Availability [0, 32, 0]
+measured 36095 1 head [373536, 36, 14, 37, 2494, 3600, 31.69] revised [375072, 38, 17, 39, 2519, 3600, 32.01] delta 1536
+measured 36095 2 head [416608, 53, 34, 27, 2197, 3600, 37.459] revised [481728, 71, 52, 27, 2195, 3600, 33.405] delta 65120
+measured 36341 1 head [389952, 42, 22, 29, 1768, 3600, 32.016] revised [373568, 37, 16, 25, 1751, 3600, 32.204] delta -16384
+measured 36341 2 head [413024, 55, 38, 4, 1005, 3600, 38.219] revised [378144, 41, 24, 5, 1006, 3600, 33.5] delta -34880
+measured [1593120, 1608512] pct 0.97
+repeat 36095 1 head [386720, 42, 21, 51, 2494, 3600, 30.4] revised [382784, 39, 17, 37, 2514, 3600, 31.033] delta -3936
+repeat 36095 2 head [483936, 69, 49, 25, 2200, 3600, 35.919] revised [366336, 36, 17, 21, 2208, 3600, 31.941] delta -117600
+repeat 36341 1 head [395488, 43, 22, 24, 1758, 3600, 31.111] revised [389472, 42, 22, 23, 1769, 3600, 30.928] delta -6016
+repeat 36341 2 head [376992, 37, 18, 20, 1005, 3600, 31.738] revised [356896, 33, 16, 5, 1005, 3600, 36.081] delta -20096
+repeat [1643136, 1495488] pct -8.99
+exactrepeat 36095 1 head [398368, 42, 20, 40, 2530, 3600, 36.372] revised [387648, 40, 19, 35, 2524, 3600, 31.107] delta -10720
+exactrepeat 36095 2 head [403200, 45, 25, 32, 2202, 3600, 35.731] revised [381856, 40, 21, 24, 2196, 3600, 39.934] delta -21344
+exactrepeat 36341 1 head [398560, 45, 24, 25, 1756, 3600, 31.136] revised [429088, 53, 30, 26, 1757, 3600, 36.727] delta 30528
+exactrepeat 36341 2 head [378432, 38, 19, 14, 1007, 3600, 39.384] revised [364448, 36, 17, 4, 1008, 3600, 35.493] delta -13984
+exactrepeat [1578560, 1563040] pct -0.98
+Overall 12 [4814816, 4667040] -3.069 % lower, equal, higher 9 0 3

@@ -1,0 +1,39 @@
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.5
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.57
+   Compiling getrandom v0.3.4
+   Compiling parking_lot_core v0.9.12
+   Compiling zmij v1.0.23
+   Compiling smallvec v1.16.1
+   Compiling scopeguard v1.2.0
+   Compiling serde_core v1.0.229
+   Compiling crossbeam-utils v0.8.23
+   Compiling lock_api v0.4.14
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling rand_core v0.9.5
+   Compiling serde_json v1.0.151
+   Compiling digest v0.10.7
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling hashbrown v0.14.5
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing-core v0.1.36
+   Compiling once_cell v1.21.4
+   Compiling dashmap v6.2.1
+   Compiling tracing v0.1.44
+   Compiling sha2 v0.10.9
+   Compiling rand v0.9.5
+   Compiling parking_lot v0.12.5
+   Compiling lru v0.18.4
+   Compiling cache_harness v0.1.0 (cases)
+    Finished `release` profile [optimized] target(s) in 11.34s
+     Running `target/release/cache_harness`
+Scale-out [[7, 11, 13, 9], [7, 11, 13, 9], [7, 11, 13, 9]]
+Availability [0, 32, 0]

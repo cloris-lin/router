@@ -1,0 +1,25 @@
+
+running 20 tests
+test backend::grpc::tests::abort_finish_records_an_error_and_fails_the_round ... ok
+test backend::grpc::tests::aborted_response_does_not_notify_first_output ... ok
+test backend::grpc::tests::channel_executor_detaches_enabled_tasks_and_preserves_disabled_context ... ok
+test backend::grpc::tests::enabled_channel_task_keeps_local_subscriber_without_retaining_span ... ok
+test backend::grpc::tests::first_output_after_client_disconnect_is_not_reported ... ok
+test backend::grpc::tests::generation_deadline_distinguishes_tonic_expiry_from_early_cancellation ... ok
+test backend::grpc::tests::done_frame_stall_is_not_a_worker_failure ... ok
+test backend::grpc::tests::output_frame_latches_to_the_first_generated_response ... ok
+test backend::grpc::tests::prefill_keeps_the_last_finish_and_requires_one ... ok
+test backend::grpc::tests::prefill_progress_does_not_restart_the_deadline ... ok
+test backend::grpc::tests::prompt_info_does_not_count_as_generated_output ... ok
+test backend::grpc::tests::reading_the_body_receives_every_frame ... ok
+test backend::grpc::tests::held_response_does_not_stall_before_handoff ... ok
+test backend::grpc::tests::resumed_reader_sees_a_stall_error_after_buffered_frames ... ok
+test backend::grpc::tests::stalled_client_stops_pulling_generate_stream ... ok
+test backend::grpc::tests::upstream_timeout_is_not_replaced_by_a_client_stall ... ok
+test backend::stream_output::tests::bounded_send_keeps_the_first_token_unpublished_while_that_send_waits ... ok
+test backend::stream_output::tests::bounded_send_publishes_the_marker_once_capacity_arrives ... ok
+test backend::stream_output::tests::bounded_send_keeps_the_marker_unpublished_until_a_slot_frees ... ok
+test backend::stream_output::tests::bounded_send_reports_closed_receiver_without_publishing ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 2300 filtered out; finished in 1.63s
+

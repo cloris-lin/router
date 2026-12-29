@@ -1,0 +1,48 @@
+mode: base seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [686, 514, 0, 0], prefill 174336
+window 3: worker counts [691, 509, 0, 0], prefill 162528
+window 4: worker counts [685, 515, 0, 0], prefill 182368
+mode: base seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [717, 483, 0, 0], prefill 160672
+window 3: worker counts [696, 504, 0, 0], prefill 163424
+window 4: worker counts [706, 494, 0, 0], prefill 134016
+mode: candidate seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [167, 553, 81, 399], prefill 164992
+window 3: worker counts [260, 494, 72, 374], prefill 89696
+window 4: worker counts [254, 483, 72, 391], prefill 76800
+mode: candidate seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [188, 410, 153, 449], prefill 171104
+window 3: worker counts [286, 319, 149, 446], prefill 82752
+window 4: worker counts [349, 270, 118, 463], prefill 76800
+mode: fixed seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [157, 1043, 0, 0], prefill 468288
+window 3: worker counts [142, 1058, 0, 0], prefill 423136
+window 4: worker counts [168, 1032, 0, 0], prefill 432448
+mode: fixed seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [267, 933, 0, 0], prefill 300416
+window 3: worker counts [260, 940, 0, 0], prefill 315200
+window 4: worker counts [279, 921, 0, 0], prefill 283136
+mode: revised seed 1
+window 0: worker counts [714, 486, 0, 0], prefill 234016
+window 1: worker counts [731, 469, 0, 0], prefill 163264
+window 2: worker counts [200, 707, 48, 245], prefill 256192
+window 3: worker counts [269, 486, 72, 373], prefill 92928
+window 4: worker counts [254, 483, 72, 391], prefill 76800
+mode: revised seed 2
+window 0: worker counts [698, 502, 0, 0], prefill 260096
+window 1: worker counts [698, 502, 0, 0], prefill 155680
+window 2: worker counts [248, 526, 62, 364], prefill 258720
+window 3: worker counts [344, 420, 72, 364], prefill 148128
+window 4: worker counts [355, 355, 100, 390], prefill 104704

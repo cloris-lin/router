@@ -1,0 +1,22 @@
+{
+  "main": {
+    "sha": "50e12f79b79fa37aa160adf60fd08efa96ad2c2f",
+    "tree": "1b946a229a5c45998538f35b087f01e4c739ef7d"
+  },
+  "head": {
+    "sha": "fb186a169609db7edbb9973a5d0b363d86798dd0",
+    "tree": "b8dea579d0018e34dea7c13677205fa52352e76d"
+  },
+  "base": {
+    "sha": "6e43dd58e1a12ebe499f684b245a9eaffb5614c4",
+    "tree": "9eae4bc8dd21dad9d5f95dd194bc8a74ea59b41c"
+  },
+  "merged": {
+    "sha": "6f3ff5359f52c754431310b6bc64964c3300b268",
+    "tree": "7d033fc03167341f209b9236305dc23af651965c",
+    "parents": [
+      "50e12f79b79fa37aa160adf60fd08efa96ad2c2f",
+      "fb186a169609db7edbb9973a5d0b363d86798dd0"
+    ]
+  }
+}

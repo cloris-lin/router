@@ -1,0 +1,53 @@
+rustc 1.101.0 (4fe83d837 2026-12-22)
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+Python 3.12.16
+head
+7c9711df28b51d8746f946549e3c66e0c505d8ad2b2bba4414c4f172ed1d2755  src/policies/cache_aware.rs
+0b1ddff9b80b4c146a3811d813a7d11d9b0d24b42637b7b84345b3d60c27d970  src/policies/mod.rs
+   Compiling cache_harness v0.1.0 (/tmp/tmp.nd3e7I7miG)
+    Finished `release` profile [optimized] target(s) in 1.94s
+branch
+d43a92955c8d4222fd607b176ff777c482ac6b5a4f6d308ebfee99968f8d422f  src/policies/cache_aware.rs
+0b1ddff9b80b4c146a3811d813a7d11d9b0d24b42637b7b84345b3d60c27d970  src/policies/mod.rs
+   Compiling cache_harness v0.1.0 (/tmp/tmp.nd3e7I7miG)
+    Finished `release` profile [optimized] target(s) in 0.94s
+640 windows 128 subtotals
+3 branch 1 forced prefill 2873472 delta -117664 switches 218 misses 301 individual deltas [0, 0, -52288, -20416, 0, 0, -23808, -21152]
+   shared http 1 288992 -52288
+   shared http 2 291968 -20416
+   shared fixture 1 294944 -23808
+   shared fixture 2 306848 -21152
+3 branch 1 dynamic prefill 2624128 delta -166464 switches 174 misses 225 individual deltas [0, 0, -154560, 0, 0, 0, -8928, -2976]
+   shared http 1 296096 -154560
+   shared fixture 1 295200 -8928
+   shared fixture 2 306848 -2976
+3 branch 8 forced prefill 2920128 delta -109536 switches 328 misses 307 individual deltas [0, 0, -31392, -24480, 0, 0, -22944, -30720]
+   shared http 1 291968 -31392
+   shared http 2 294944 -24480
+   shared fixture 1 298784 -22944
+   shared fixture 2 318496 -30720
+3 branch 8 dynamic prefill 2820608 delta -191808 switches 379 misses 283 individual deltas [0, 0, -181184, 0, 0, 0, -2976, -7648]
+   shared http 1 297536 -181184
+   shared fixture 1 299200 -2976
+   shared fixture 2 352768 -7648
+8 branch 1 forced prefill 6179008 delta -136672 switches 377 misses 381 individual deltas [0, 0, -58880, -50432, 0, 0, -24064, -3296]
+   shared http 1 679424 -58880
+   shared http 2 675968 -50432
+   shared fixture 1 678944 -24064
+   shared fixture 2 739488 -3296
+8 branch 1 dynamic prefill 5863456 delta -465504 switches 270 misses 283 individual deltas [0, 0, -450624, 0, 0, 0, -5952, -8928]
+   shared http 1 680096 -450624
+   shared fixture 1 682176 -5952
+   shared fixture 2 718656 -8928
+8 branch 8 forced prefill 6253984 delta -122144 switches 570 misses 392 individual deltas [0, 0, -27424, -55520, 0, 0, -26336, -12864]
+   shared http 1 688352 -27424
+   shared http 2 678944 -55520
+   shared fixture 1 685760 -26336
+   shared fixture 2 754048 -12864
+8 branch 8 dynamic prefill 6066016 delta -573120 switches 550 misses 345 individual deltas [0, 0, -560128, 0, 0, 0, -2976, -10016]
+   shared http 1 684704 -560128
+   shared fixture 1 683200 -2976
+   shared fixture 2 770528 -10016
+4e94c3fe6033f9668f43e3bf5ca230bf5ff457d964459135f1bc403533076eab  long-windows.csv
+48cd90f60630131266e7d8d560c283c5da0c31b897cff29bae89e6918a761bda  long-totals.csv
+PASS. All 640 window rows and 128 cumulative rows match byte-for-byte.

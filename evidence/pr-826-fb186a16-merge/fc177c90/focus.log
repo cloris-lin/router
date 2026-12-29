@@ -1,0 +1,46 @@
+
+running 41 tests
+test policies::cache_aware::tests::cache_identity_scopes_share_budget_without_sharing_prefix_credit ... ok
+test policies::cache_aware::tests::content_keys_distinguish_misses_and_reusable_prefixes ... ok
+test policies::cache_aware::tests::discovered_pools_use_all_effective_batch_prompts_without_initialization ... ok
+test policies::cache_aware::tests::concurrent_cold_reservations_observe_each_other ... ok
+test policies::cache_aware::tests::equal_prefix_matches_spread_ties_and_keep_the_match ... ok
+test policies::cache_aware::tests::equal_matches_respect_outstanding_load ... ok
+test policies::cache_aware::tests::expansion_keeps_only_moves_that_still_win ... ok
+test policies::cache_aware::tests::first_move_with_similar_histories ... ok
+test policies::cache_aware::tests::growing_conversations_keep_their_worker_after_a_cold_move ... ok
+test policies::cache_aware::tests::incomplete_effective_inputs_do_not_claim_a_prefix_hit ... ok
+test policies::cache_aware::tests::initial_placement_combines_affinity_and_headroom_without_mutation ... ok
+test policies::cache_aware::tests::least_load_ties_spread_without_letting_a_busier_worker_win ... ok
+test policies::cache_aware::tests::literal_token_ids_prefix_keeps_cache_affinity ... ok
+test policies::cache_aware::tests::long_chat_text_does_not_treat_a_shared_opening_as_a_full_match ... ok
+test policies::cache_aware::tests::identical_requests_keep_their_worker_after_a_cold_move ... ok
+test policies::cache_aware::tests::losing_longest_match_respects_minimum ... ok
+test policies::cache_aware::tests::no_worker_available_after_preparing_a_prefix ... ok
+test policies::cache_aware::tests::only_common_single_long_matches_can_move ... ok
+test policies::cache_aware::tests::prepared_affinity_rechecks_worker_eligibility_and_cold_load ... ok
+test policies::cache_aware::tests::recent_move_tolerance_is_bounded_and_expires_without_refreshing ... ok
+test policies::cache_aware::tests::record_prompt_leaves_the_prefix_on_a_worker_chosen_elsewhere ... ok
+test policies::cache_aware::tests::reservation_commits_under_pool_lock_and_preserves_sentinel_load ... ok
+test policies::cache_aware::tests::scale_out_distinguishes_prefixes_with_a_common_opening ... ok
+test policies::cache_aware::tests::scale_out_reuses_long_prefixes_across_windows ... ok
+test policies::cache_aware::tests::shared_opening_does_not_overfill_an_already_busy_tree ... ok
+test policies::cache_aware::tests::shared_opening_keeps_distinct_full_matches ... ok
+test policies::cache_aware::tests::shared_policy_does_not_share_pool_admission_locks ... ok
+test policies::cache_aware::tests::test_cache_aware_with_balanced_load ... ok
+test policies::cache_aware::tests::test_cache_aware_with_imbalanced_load ... ok
+test policies::cache_aware::tests::test_cache_aware_worker_removal ... ok
+test policies::cache_aware::tests::unhealthy_worker_load_does_not_disable_cache_affinity ... ok
+test policies::cache_aware::tests::unhealthy_worker_load_does_not_disable_reserved_cache_affinity ... ok
+test policies::cache_aware::tests::uninitialized_model_without_routing_text_selects_and_builds_tree ... ok
+test policies::regular::tests::bound_worker_and_retry_leave_the_session_pin_intact ... ok
+test policies::regular::tests::cache_retry_excludes_failed_worker_until_exhaustion ... ok
+test policies::regular::tests::plain_and_session_picks_request_only_their_own_legacy_text ... ok
+test policies::regular::tests::soft_avoidance_does_not_reopen_a_failed_worker ... ok
+test policies::regular::tests::soft_same_worker_records_one_policy_decision ... ok
+test routers::http::router::tests::typed_retry_leaves_the_pin_and_uses_another_worker ... ok
+test routers::http::router::tests::typed_retry_refreshes_placement_when_replacement_changes_policy ... ok
+test policies::cache_aware::tests::long_sessions_balance_shared_opening_and_reuse_their_full_history ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 2279 filtered out; finished in 1.82s
+

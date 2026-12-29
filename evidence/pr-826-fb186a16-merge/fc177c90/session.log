@@ -1,0 +1,46 @@
+
+running 41 tests
+test config::session_affinity::tests::igw_resolves_stage_pins_and_stage_policies ... ok
+test config::session_affinity::tests::explicit_stage_off_overrides_the_inherited_pin ... ok
+test config::session_affinity::tests::stages_inherit_the_mode_and_ttl ... ok
+test config::session_affinity::tests::stage_flags_outside_pd_warn_and_stay_off ... ok
+test session_affinity::tests::a_held_binder_does_not_rebind_after_finish_session ... ok
+test session_affinity::tests::a_request_after_finish_does_not_wait_for_the_finished_pick ... ok
+test session_affinity::tests::a_worker_replaced_at_the_same_url_does_not_inherit_its_pins ... ok
+test session_affinity::tests::another_model_does_not_replace_the_pin ... ok
+test session_affinity::tests::disabled_module_does_not_store ... ok
+test session_affinity::tests::distinct_identity_sources_do_not_share_a_pin ... ok
+test session_affinity::tests::dropping_holds_without_a_pin_releases_the_binder ... ok
+test session_affinity::tests::expired_pins_do_not_inflate_least_load_counts ... ok
+test session_affinity::tests::a_request_waiting_through_finish_does_not_touch_the_next_pin ... ok
+test session_affinity::tests::failed_first_picks_do_not_keep_binders ... ok
+test session_affinity::tests::finish_during_first_pick_does_not_restore_the_pin ... ok
+test session_affinity::tests::finish_session_reads_only_that_session_and_its_agents ... ok
+test session_affinity::tests::finish_session_releases_the_key_and_its_agents ... ok
+test session_affinity::tests::hard_pin_calls_the_policy_once_per_key ... ok
+test session_affinity::tests::least_load_first_pick_sees_active_session_counts ... ok
+test session_affinity::tests::picks_that_ignore_counts_do_not_get_them ... ok
+test session_affinity::tests::pipe_in_a_session_id_is_its_own_identity ... ok
+test session_affinity::tests::random_and_power_of_two_stick_for_the_same_session ... ok
+test session_affinity::tests::retry_exclusion_does_not_move_the_pin ... ok
+test session_affinity::tests::round_robin_first_pick_sticks_for_the_same_session ... ok
+test session_affinity::tests::select_ranks_new_sessions_by_the_counts_of_registered_workers ... ok
+test session_affinity::tests::soft_count_pick_keeps_the_pin_when_avoidance_empties_the_pool ... ok
+test session_affinity::tests::soft_fair_share_ignores_unhealthy_and_retry_excluded_workers ... ok
+test session_affinity::tests::soft_fair_share_reuses_one_load_sample ... ok
+test session_affinity::tests::soft_follows_the_kv_aware_fair_share ... ok
+test session_affinity::tests::soft_over_share_keeps_the_pin_when_the_other_worker_is_unhealthy ... ok
+test session_affinity::tests::soft_over_share_skips_the_pin_when_another_worker_exists ... ok
+test session_affinity::tests::soft_over_share_stays_when_the_pick_does_not_move ... ok
+test session_affinity::tests::soft_retry_keeps_a_pin_moved_by_a_concurrent_turn ... ok
+test session_affinity::tests::soft_round_robin_needs_request_load ... ok
+test session_affinity::tests::soft_same_worker_records_one_policy_decision ... ok
+test session_affinity::tests::soft_stage_load_overrides_in_flight_load ... ok
+test session_affinity::tests::sticky_hit_does_not_drop_other_sessions ... ok
+test session_affinity::tests::sticky_hit_moves_the_deadline ... ok
+test session_affinity::tests::the_gate_opens_only_for_an_enabled_pin_on_a_stateless_policy ... ok
+test session_affinity::tests::unkeyed_request_ranks_by_the_policy_signal ... ok
+test session_affinity::tests::expiry_and_failed_picks_leave_the_index_in_step ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 2279 filtered out; finished in 1.11s
+

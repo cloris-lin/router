@@ -1,0 +1,87 @@
+   Compiling tokio v1.54.2
+   Compiling rustix v1.1.5
+   Compiling symphonia-core v0.6.1
+   Compiling tungstenite v0.29.0
+   Compiling pcre2 v0.2.11 (https://github.com/vllm-project/rust-pcre2?rev=bb2f377c9f919c881860c210fad8375945c90d43#bb2f377c)
+   Compiling fastokens v0.3.6
+   Compiling vllm-tracing v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling symphonia-metadata v0.6.1
+   Compiling symphonia-common v0.6.1
+   Compiling symphonia-codec-vorbis v0.6.1
+   Compiling symphonia-format-ogg v0.6.1
+   Compiling symphonia-format-isomp4 v0.6.1
+   Compiling symphonia-bundle-flac v0.6.1
+   Compiling vllm-tokenizer v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling symphonia-codec-alac v0.6.1
+   Compiling fs-set-times v0.20.3
+   Compiling rustix-linux-procfs v0.1.1
+   Compiling tokio-util v0.7.19
+   Compiling async-compression v0.4.48
+   Compiling tokio-native-tls v0.3.1
+   Compiling tokio-rustls v0.26.5
+   Compiling cap-primitives v3.4.6
+   Compiling h2 v0.4.19
+   Compiling tower v0.5.3
+   Compiling tokio-stream v0.1.19
+   Compiling zeromq v0.7.0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling vllm-metrics v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling cap-std v3.4.6
+   Compiling wasmtime-internal-fiber v36.0.15
+   Compiling vllm-shm-object-storage v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling tower-http v0.6.11
+   Compiling memfd v0.6.6
+   Compiling wasmtime v36.0.15
+   Compiling vllm-engine-core-client v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling axum v0.7.9
+   Compiling hyper v1.11.1
+   Compiling opentelemetry_sdk v0.27.1
+   Compiling hyper-util v0.1.20
+   Compiling tower v0.4.13
+   Compiling hyper-timeout v0.5.2
+   Compiling hyper-rustls v0.27.9
+   Compiling hyper-tls v0.6.0
+   Compiling reqwest v0.12.28
+   Compiling axum v0.8.9
+   Compiling tempfile v3.27.0
+   Compiling vllm-mm-cache v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling symphonia-format-mkv v0.6.1
+   Compiling symphonia-format-caf v0.6.1
+   Compiling symphonia-format-riff v0.6.1
+   Compiling symphonia-bundle-mp3 v0.6.1
+   Compiling symphonia-codec-adpcm v0.6.1
+   Compiling symphonia-codec-pcm v0.6.1
+   Compiling tonic v0.14.6
+   Compiling symphonia v0.6.1
+   Compiling vllm-llm v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling hf-hub v0.5.0
+   Compiling reqwest v0.13.5
+   Compiling kube-client v1.1.0
+   Compiling tonic-prost v0.14.6
+   Compiling tonic v0.12.3
+   Compiling backon v1.6.0
+   Compiling llm-multimodal v1.16.0 (https://github.com/smg-project/smg?rev=f23bf087be275375580718c57067d5ad5e66fc49#f23bf087)
+   Compiling vllm-text v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling opentelemetry-proto v0.27.0
+   Compiling kube-runtime v1.1.0
+   Compiling wiggle v36.0.15
+   Compiling wasmtime-wasi-io v36.0.15
+   Compiling cap-net-ext v3.4.6
+   Compiling system-interface v0.27.3
+   Compiling cap-fs-ext v3.4.6
+   Compiling cap-time-ext v3.4.6
+   Compiling vllm-parser v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling deadpool-runtime v0.1.4
+   Compiling wasmtime-wasi v36.0.15
+   Compiling deadpool v0.12.3
+   Compiling kube v1.1.0
+   Compiling opentelemetry-otlp v0.27.0
+   Compiling vllm-proto v0.8.0 (https://github.com/vllm-project/vllm?rev=d1f09404cf1272932d6f2f8f00c2404b68b3a709#d1f09404)
+   Compiling tonic-health v0.14.6
+   Compiling hf-hub v0.4.3
+   Compiling metrics-exporter-prometheus v0.17.2
+   Compiling tracing-opentelemetry v0.28.0
+   Compiling backoff v0.4.0
+   Compiling vllm-chat v0.1.0 (https://github.com/vllm-project/vllm?tag=v0.36.0#770a0d5e)
+   Compiling vllm_router_rs v0.1.18+1 (router)
+    Finished `dev` profile [unoptimized] target(s) in 1m 19s

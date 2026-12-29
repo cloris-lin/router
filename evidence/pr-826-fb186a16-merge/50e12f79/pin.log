@@ -1,0 +1,3 @@
+{"mode": "hard", "turn_worker_status": [[41, 0, 200], [42, 0, 429], [42, 1, 200], [43, 0, 200]]}
+{"mode": "soft", "turn_worker_status": [[41, 0, 200], [42, 0, 429], [42, 1, 200], [43, 0, 200]]}
+{"mode": "soft under load", "turn_worker_status": [[44, 0, 200], [45, 1, 429], [45, 0, 200]]}

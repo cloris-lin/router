@@ -1,0 +1,52 @@
+   Compiling cache_harness v0.1.0 (cases)
+    Finished `release` profile [optimized] target(s) in 2.10s
+head 1 distinct
+window 0: counts [714, 486, 0, 0], prefill 613824, multi 0, switches 0, misses 141 (switch 0, same 141)
+window 1: counts [731, 469, 0, 0], prefill 488352, multi 0, switches 0, misses 110 (switch 0, same 110)
+window 2: counts [261, 567, 131, 241], prefill 259552, multi 4, switches 32, misses 49 (switch 26, same 23)
+window 3: counts [377, 451, 111, 261], prefill 138048, multi 3, switches 13, misses 16 (switch 4, same 12)
+window 4: counts [392, 408, 115, 285], prefill 102240, multi 2, switches 10, misses 13 (switch 2, same 11)
+head 1 shared
+window 0: counts [714, 486, 0, 0], prefill 234016, multi 0, switches 0, misses 55 (switch 0, same 55)
+window 1: counts [731, 469, 0, 0], prefill 163264, multi 0, switches 0, misses 33 (switch 0, same 33)
+window 2: counts [200, 707, 48, 245], prefill 256192, multi 9, switches 31, misses 64 (switch 25, same 39)
+window 3: counts [269, 486, 72, 373], prefill 92928, multi 2, switches 10, misses 6 (switch 4, same 2)
+window 4: counts [254, 483, 72, 391], prefill 76800, multi 1, switches 6, misses 0 (switch 0, same 0)
+head 2 distinct
+window 0: counts [698, 502, 0, 0], prefill 607424, multi 0, switches 0, misses 141 (switch 0, same 141)
+window 1: counts [698, 502, 0, 0], prefill 512512, multi 0, switches 0, misses 116 (switch 0, same 116)
+window 2: counts [202, 198, 269, 531], prefill 224960, multi 0, switches 30, misses 40 (switch 30, same 10)
+window 3: counts [205, 195, 269, 531], prefill 90368, multi 0, switches 0, misses 4 (switch 0, same 4)
+window 4: counts [194, 183, 229, 594], prefill 87424, multi 0, switches 0, misses 3 (switch 0, same 3)
+head 2 shared
+window 0: counts [698, 502, 0, 0], prefill 260096, multi 0, switches 0, misses 65 (switch 0, same 65)
+window 1: counts [698, 502, 0, 0], prefill 155680, multi 0, switches 0, misses 36 (switch 0, same 36)
+window 2: counts [248, 526, 62, 364], prefill 258720, multi 3, switches 22, misses 66 (switch 21, same 45)
+window 3: counts [344, 420, 72, 364], prefill 148128, multi 3, switches 4, misses 29 (switch 3, same 26)
+window 4: counts [355, 355, 100, 390], prefill 104704, multi 4, switches 11, misses 10 (switch 4, same 6)
+   Compiling cache_harness v0.1.0 (cases)
+    Finished `release` profile [optimized] target(s) in 2.39s
+branch 1 distinct
+window 0: counts [714, 486, 0, 0], prefill 613824, multi 0, switches 0, misses 141 (switch 0, same 141)
+window 1: counts [731, 469, 0, 0], prefill 488352, multi 0, switches 0, misses 110 (switch 0, same 110)
+window 2: counts [261, 567, 131, 241], prefill 259552, multi 4, switches 32, misses 49 (switch 26, same 23)
+window 3: counts [377, 451, 111, 261], prefill 138048, multi 3, switches 13, misses 16 (switch 4, same 12)
+window 4: counts [392, 408, 115, 285], prefill 102240, multi 2, switches 10, misses 13 (switch 2, same 11)
+branch 1 shared
+window 0: counts [714, 486, 0, 0], prefill 234016, multi 0, switches 0, misses 55 (switch 0, same 55)
+window 1: counts [731, 469, 0, 0], prefill 163264, multi 0, switches 0, misses 33 (switch 0, same 33)
+window 2: counts [472, 248, 81, 399], prefill 141344, multi 0, switches 21, misses 21 (switch 21, same 0)
+window 3: counts [517, 237, 72, 374], prefill 78464, multi 0, switches 0, misses 2 (switch 0, same 2)
+window 4: counts [475, 262, 72, 391], prefill 76800, multi 0, switches 0, misses 0 (switch 0, same 0)
+branch 2 distinct
+window 0: counts [698, 502, 0, 0], prefill 607424, multi 0, switches 0, misses 141 (switch 0, same 141)
+window 1: counts [698, 502, 0, 0], prefill 512512, multi 0, switches 0, misses 116 (switch 0, same 116)
+window 2: counts [202, 198, 269, 531], prefill 224960, multi 0, switches 30, misses 40 (switch 30, same 10)
+window 3: counts [205, 195, 269, 531], prefill 90368, multi 0, switches 0, misses 4 (switch 0, same 4)
+window 4: counts [194, 183, 229, 594], prefill 87424, multi 0, switches 0, misses 3 (switch 0, same 3)
+branch 2 shared
+window 0: counts [698, 502, 0, 0], prefill 260096, multi 0, switches 0, misses 65 (switch 0, same 65)
+window 1: counts [698, 502, 0, 0], prefill 155680, multi 0, switches 0, misses 36 (switch 0, same 36)
+window 2: counts [297, 301, 153, 449], prefill 153248, multi 0, switches 23, misses 25 (switch 23, same 2)
+window 3: counts [279, 326, 149, 446], prefill 76800, multi 0, switches 0, misses 0 (switch 0, same 0)
+window 4: counts [275, 344, 118, 463], prefill 76800, multi 0, switches 0, misses 0 (switch 0, same 0)

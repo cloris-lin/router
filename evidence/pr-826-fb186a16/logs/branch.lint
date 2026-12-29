@@ -1,0 +1,12 @@
+rustc 1.95.0 (59807616e 2026-04-14)
+clippy 0.1.95 (59807616e1 2026-04-14)
+formatting passed
+test marks passed
+typos passed
+   Compiling pyo3-build-config v0.26.0
+   Compiling pyo3-macros-backend v0.26.0
+   Compiling pyo3-ffi v0.26.0
+   Compiling pyo3 v0.26.0
+   Compiling pyo3-macros v0.26.0
+    Checking vllm_router_rs v0.1.18+1 (branch)
+    Finished `dev` profile [unoptimized] target(s) in 1m 14s
