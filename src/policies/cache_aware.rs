@@ -2175,7 +2175,10 @@ mod tests {
         assert_eq!(keys.home, 0xba6b83c475f9cfc2);
         assert_eq!(keys.matched, 0xadcbb3619f760116);
         assert_eq!(keys.prompt, 0xf8cd7c09e0d5c82f);
-        assert_eq!(worker_score(keys.home, "http://w0:8000"), 0x8e1a298fce91c3df);
+        assert_eq!(
+            worker_score(keys.home, "http://w0:8000"),
+            0x8e1a298fce91c3df
+        );
         let full = RebalanceKeys::new("model", "scope", &ids, ids.len());
         assert_eq!(keys.home, full.home);
         assert_eq!(keys.prompt, full.matched);

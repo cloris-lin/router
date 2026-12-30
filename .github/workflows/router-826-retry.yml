@@ -11,15 +11,15 @@ env:
   CARGO_INCREMENTAL: "0"
   CARGO_NET_GIT_FETCH_WITH_CLI: "true"
   CARGO_TERM_COLOR: never
-  OLD: 6e43dd58e1a12ebe499f684b245a9eaffb5614c4
-  CANDIDATE: d4a9f49f87c7c751497306f692c88b8ee2390fb2
+  OLD: 6edfd30ddca2004f344423be156983b9bf428db7
+  CANDIDATE: 23eb82ddb853caaa70bf51e8468f8a14387a7b0c
 jobs:
   retry:
     if: github.repository == 'cloris-lin/router'
     strategy:
       fail-fast: false
       matrix:
-        suite: [scaleout]
+        suite: [tests, lint]
     runs-on: ubuntu-latest
     container: rust:1.95.0-bookworm
     defaults:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          fetch-depth: 12
+          fetch-depth: 7
       - name: Check candidate tree and install tools
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -41,46 +41,40 @@ jobs:
           apt-get update -qq
           apt-get install -y pkg-config libssl-dev protobuf-compiler jq python3 zstd
           rustc --version
+      - name: Check formatting
+        if: matrix.suite == 'lint'
+        id: fmt
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --all -- --check
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
+          cache-on-failure: true
           key: bookworm
-      - name: Generate identical traces for both revisions
+      - name: Policy and HTTP suites
+        if: matrix.suite == 'tests'
+        run: |
+          git diff --exit-code "$CANDIDATE"
+          cargo test --locked --features cpu,ready --lib policies:: -- --test-threads=2
+          cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=2
+      - name: Check HTTP regression without the native cache-aware retry guard
+        if: matrix.suite == 'tests'
         run: |
           python3 - <<'PY'
-          from random import Random
-          import struct, hashlib
-          for seed in (1,2):
-              rng=Random(seed)
-              def random_ids(n):
-                  return [rng.randrange(1000,50000) for _ in range(n)]
-              prefixes=[random_ids(4000) for _ in range(40)]
-              assert len({tuple(p[:16]) for p in prefixes})==40
-              trace=sum(prefixes,[])
-              suffixes=set()
-              for _ in range(5):
-                  for p in rng.choices(range(40),weights=[1/(i+1) for i in range(40)], k=1200):
-                      suffix=random_ids(64)
-                      suffixes.add(tuple(suffix[:16]))
-                      trace.extend([p]+suffix)
-              assert len(suffixes)==6000
-              data=struct.pack('<%dI'%len(trace), *trace)
-              print(seed, hashlib.sha256(data).hexdigest())
-              open(f'/tmp/trace{seed}.bin','wb').write(data)
-          PY
-      - name: Replay native CPU policy with eight in flight and FIFO completions
-        run: |
-          for rev in "$OLD" "$CANDIDATE"; do
-            git checkout --detach "$rev"
-            git diff --exit-code "$rev"
-            python3 - <<'PY'
           from pathlib import Path
-          import os
-          p=Path("src/policies/cache_aware.rs")
-          src=p.read_text().rstrip()
-          assert src.endswith("}")
-          p.write_text(src[:-1]+(Path(os.environ["RUNNER_TEMP"])/"bench.rs").read_text()+"}\n")
+          p=Path("src/routers/http/router.rs")
+          s=p.read_text()
+          guard="|| (native && cache_aware_policy(policy.as_ref()).is_some())"
+          assert s.count(guard)==1
+          p.write_text(s.replace(guard,""))
           PY
-            echo "Measuring $rev"
-            cargo test --locked --features cpu,ready --lib policies::cache_aware::tests::scaleout_826_paired_replay -- --exact --nocapture
-            git restore src/policies/cache_aware.rs
-          done
+          if cargo test --locked --features cpu,ready --lib cache_aware_http_retry_skips_worker_after_429 > "$RUNNER_TEMP/red.log" 2>&1; then cat "$RUNNER_TEMP/red.log"; exit 1; fi
+          tail -40 "$RUNNER_TEMP/red.log"
+          grep -F '0 passed; 1 failed' "$RUNNER_TEMP/red.log"
+          grep -F 'left: 429' "$RUNNER_TEMP/red.log"
+          git restore src/routers/http/router.rs
+          git diff --exit-code "$CANDIDATE"
+      - name: Clippy
+        if: matrix.suite == 'lint'
+        run: |
+          cargo clippy --locked --all-targets --all-features -- -D warnings
