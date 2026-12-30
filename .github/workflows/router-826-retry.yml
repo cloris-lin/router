@@ -82,6 +82,8 @@ jobs:
       - name: Policy tests
         run: |
           cargo test --locked --features cpu,ready --lib policies:: -- --test-threads=2
-      - name: HTTP router tests
+      - name: HTTP router tests (serial, 16 MiB thread stack)
+        env:
+          RUST_MIN_STACK: "16777216"
         run: |
-          cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=2
+          cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=1
