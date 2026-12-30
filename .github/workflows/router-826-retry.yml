@@ -1,0 +1,87 @@
+name: Router 826 retry regression
+on:
+  push:
+    branches: [verify/router-826-retry]
+permissions:
+  contents: read
+jobs:
+  retry:
+    if: github.repository == 'cloris-lin/router'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_BUILD_JOBS: "3"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CARGO_TERM_COLOR: never
+      BASE: 6e43dd58e1a12ebe499f684b245a9eaffb5614c4
+      CANDIDATE: 6edfd30ddca2004f344423be156983b9bf428db7
+      TEST: policies::regular::tests::cache_retry_excludes_failed_worker_until_exhaustion
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: dtolnay/rust-toolchain@79536f047a033aa558f358128a1e991ee36b3583
+        with:
+          components: rustfmt
+      - name: Install build dependencies and check formatting
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y pkg-config libssl-dev protobuf-compiler
+          rustc --version
+          git diff --exit-code "$CANDIDATE" HEAD -- . ':(exclude).github/workflows/router-826-retry.yml'
+          git diff --check "$CANDIDATE^" "$CANDIDATE"
+          rustfmt --edition 2021 --check src/policies/regular.rs
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          cache-on-failure: true
+      - name: Apply only the revised test to the PR base
+        run: |
+          git fetch --depth=1 --no-tags origin "$BASE"
+          git checkout --detach "$BASE"
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          path = pathlib.Path("src/policies/regular.rs")
+          code = subprocess.check_output(["git", "show", os.environ["CANDIDATE"] + ":" + str(path)], text=True)
+          start = code.index("    #[test]\n    fn cache_retry_excludes_failed_worker_until_exhaustion()")
+          end = code.index("    #[test]", start + 1)
+          base = path.read_text()
+          assert base.endswith(code[end:])
+          path.write_text(base[:-len(code[end:])] + code[start:])
+          PY
+          git diff --stat
+      - name: Confirm 20 of 20 base runs fail on the second pick
+        run: |
+          cargo test --locked --features cpu,ready --lib --no-run --message-format=json > "$RUNNER_TEMP/base.json"
+          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/base.json" | tail -1)
+          for i in {1..20}; do
+            log="$RUNNER_TEMP/red.log"
+            if "$bin" --exact "$TEST" > "$log" 2>&1; then cat "$log"; exit 1; fi
+            if [[ "$i" == 1 ]]; then cat "$log"; fi
+            grep -Fq '0 passed; 1 failed' "$log"
+            grep -Fq 'left: "http://w0:8000"' "$log"
+            grep -Fq 'right: "http://w1:8000"' "$log"
+          done
+          echo "20/20 failed as expected on $BASE"
+      - name: Confirm 100 of 100 retry runs pass on the clean candidate
+        run: |
+          git restore src/policies/regular.rs
+          git checkout --detach "$CANDIDATE"
+          git diff --exit-code "$CANDIDATE"
+          cargo test --locked --features cpu,ready --lib --no-run --message-format=json > "$RUNNER_TEMP/head.json"
+          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/head.json" | tail -1)
+          for i in {1..100}; do
+            log="$RUNNER_TEMP/green.log"
+            "$bin" --exact "$TEST" > "$log" 2>&1 || { cat "$log"; exit 1; }
+            grep -Fq '1 passed; 0 failed' "$log"
+          done
+          cat "$log"
+          echo "100/100 passed on $CANDIDATE"
+      - name: Policy tests
+        run: |
+          cargo test --locked --features cpu,ready --lib policies:: -- --test-threads=2
+      - name: HTTP router tests
+        run: |
+          cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=2
