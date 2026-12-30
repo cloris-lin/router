@@ -4,90 +4,98 @@ on:
     branches: [verify/router-826-retry]
 permissions:
   contents: read
+env:
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_BUILD_JOBS: "3"
+  CARGO_INCREMENTAL: "0"
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+  CARGO_TERM_COLOR: never
+  OLD: 6edfd30ddca2004f344423be156983b9bf428db7
+  CANDIDATE: d4a9f49f87c7c751497306f692c88b8ee2390fb2
 jobs:
   retry:
     if: github.repository == 'cloris-lin/router'
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [tests, measurements, lint]
     runs-on: ubuntu-latest
     container: rust:1.95.0-bookworm
     defaults:
       run:
         shell: bash
     timeout-minutes: 45
-    env:
-      CARGO_PROFILE_TEST_DEBUG: "0"
-      CARGO_PROFILE_DEV_DEBUG: "0"
-      CARGO_BUILD_JOBS: "3"
-      CARGO_INCREMENTAL: "0"
-      RUST_BACKTRACE: "1"
-      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_TERM_COLOR: never
-      BASE: 6e43dd58e1a12ebe499f684b245a9eaffb5614c4
-      CANDIDATE: 6edfd30ddca2004f344423be156983b9bf428db7
-      TEST: policies::regular::tests::cache_retry_excludes_failed_worker_until_exhaustion
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          fetch-depth: 10
-      - name: Install build dependencies and check formatting
+          fetch-depth: 7
+      - name: Check candidate tree and install tools
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git diff --exit-code "$CANDIDATE" HEAD -- . ':(exclude).github/workflows/router-826-retry.yml' ':(exclude)verify/bench.rs'
+          git diff --check "$OLD" "$CANDIDATE"
+          cp verify/bench.rs "$RUNNER_TEMP/bench.rs"
+          git checkout --detach "$CANDIDATE"
           apt-get update -qq
           apt-get install -y pkg-config libssl-dev protobuf-compiler jq python3 zstd
-          rustup component add rustfmt
           rustc --version
-          git diff --exit-code "$CANDIDATE" HEAD -- . ':(exclude).github/workflows/router-826-retry.yml'
-          git diff --check "$CANDIDATE^" "$CANDIDATE"
-          rustfmt --edition 2021 --check src/policies/regular.rs
+      - name: Check formatting
+        if: matrix.suite == 'lint'
+        continue-on-error: true
+        id: fmt
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --all -- --check
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
           cache-on-failure: true
           key: bookworm
-      - name: Apply only the revised test to the PR base
+      - name: Policy and HTTP suites
+        if: matrix.suite == 'tests'
         run: |
-          git fetch --depth=1 --no-tags origin "$BASE"
-          git checkout --detach "$BASE"
-          python3 - <<'PY'
-          import os, pathlib, subprocess
-          path = pathlib.Path("src/policies/regular.rs")
-          code = subprocess.check_output(["git", "show", os.environ["CANDIDATE"] + ":" + str(path)], text=True)
-          start = code.index("    #[test]\n    fn cache_retry_excludes_failed_worker_until_exhaustion()")
-          end = code.index("    #[test]", start + 1)
-          base = path.read_text()
-          assert base.endswith(code[end:])
-          path.write_text(base[:-len(code[end:])] + code[start:])
-          PY
-          git diff --stat
-      - name: Confirm 20 of 20 base runs fail on the second pick
-        run: |
-          cargo test --locked --features cpu,ready --lib --no-run --message-format=json > "$RUNNER_TEMP/base.json"
-          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/base.json" | tail -1)
-          for i in {1..20}; do
-            log="$RUNNER_TEMP/red.log"
-            if "$bin" --exact "$TEST" > "$log" 2>&1; then cat "$log"; exit 1; fi
-            if [[ "$i" == 1 ]]; then cat "$log"; fi
-            grep -Fq '0 passed; 1 failed' "$log"
-            grep -Fq 'left: "http://w0:8000"' "$log"
-            grep -Fq 'right: "http://w1:8000"' "$log"
-          done
-          echo "20/20 failed as expected on $BASE"
-      - name: Confirm 100 of 100 retry runs pass on the clean candidate
-        run: |
-          git restore src/policies/regular.rs
-          git checkout --detach "$CANDIDATE"
           git diff --exit-code "$CANDIDATE"
-          cargo test --locked --features cpu,ready --lib --no-run --message-format=json > "$RUNNER_TEMP/head.json"
-          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/head.json" | tail -1)
-          for i in {1..100}; do
-            log="$RUNNER_TEMP/green.log"
-            "$bin" --exact "$TEST" > "$log" 2>&1 || { cat "$log"; exit 1; }
-            grep -Fq '1 passed; 0 failed' "$log"
-          done
-          cat "$log"
-          echo "100/100 passed on $CANDIDATE"
-      - name: Policy tests
-        run: |
           cargo test --locked --features cpu,ready --lib policies:: -- --test-threads=2
-      - name: HTTP router tests
-        run: |
           cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=2
+      - name: Check HTTP regression without the native cache-aware retry guard
+        if: matrix.suite == 'tests'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("src/routers/http/router.rs")
+          s=p.read_text()
+          guard="|| (native && cache_aware_policy(policy.as_ref()).is_some())"
+          assert s.count(guard)==1
+          p.write_text(s.replace(guard,""))
+          PY
+          if cargo test --locked --features cpu,ready --lib cache_aware_http_retry_skips_worker_after_429 > "$RUNNER_TEMP/red.log" 2>&1; then cat "$RUNNER_TEMP/red.log"; exit 1; fi
+          tail -40 "$RUNNER_TEMP/red.log"
+          grep -F '0 passed; 1 failed' "$RUNNER_TEMP/red.log"
+          grep -F 'left: 429' "$RUNNER_TEMP/red.log"
+          git restore src/routers/http/router.rs
+          git diff --exit-code "$CANDIDATE"
+      - name: Clippy
+        if: matrix.suite == 'lint'
+        run: |
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+          test "${{ steps.fmt.outcome }}" = success
+      - name: Same-runner CPU probe on both revisions
+        if: matrix.suite == 'measurements'
+        run: |
+          lscpu | head -28
+          for rev in "$OLD" "$CANDIDATE"; do
+            git checkout --detach "$rev"
+            git diff --exit-code "$rev"
+            python3 - <<'PY'
+          from pathlib import Path
+          import os
+          p=Path("src/policies/cache_aware.rs")
+          src=p.read_text().rstrip()
+          assert src.endswith("}")
+          p.write_text(src[:-1]+(Path(os.environ["RUNNER_TEMP"])/"bench.rs").read_text()+"}\n")
+          PY
+            echo "Measuring $rev"
+            cargo --config 'profile.test.package.vllm_router_rs.opt-level=2' --config 'profile.test.package.sha2.opt-level=3' test --locked --features cpu,ready --lib policies::cache_aware::tests::bench_rebalance_hot_path -- --exact --ignored --nocapture
+            git restore src/policies/cache_aware.rs
+          done
