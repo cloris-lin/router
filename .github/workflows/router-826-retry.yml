@@ -17,19 +17,20 @@ jobs:
       CARGO_TERM_COLOR: never
       BASE: 6e43dd58e1a12ebe499f684b245a9eaffb5614c4
       CANDIDATE: 6edfd30ddca2004f344423be156983b9bf428db7
+      HTTP_CASE: routers::http::router::tests::completion_registered_source_credits_prepared_alias_and_preserves_raw
       TEST: policies::regular::tests::cache_retry_excludes_failed_worker_until_exhaustion
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 10
       - uses: dtolnay/rust-toolchain@79536f047a033aa558f358128a1e991ee36b3583
         with:
           components: rustfmt
       - name: Install build dependencies and check formatting
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y pkg-config libssl-dev protobuf-compiler
+          sudo apt-get install -y pkg-config libssl-dev protobuf-compiler gdb
           rustc --version
           git diff --exit-code "$CANDIDATE" HEAD -- . ':(exclude).github/workflows/router-826-retry.yml'
           git diff --check "$CANDIDATE^" "$CANDIDATE"
@@ -65,6 +66,10 @@ jobs:
             grep -Fq 'right: "http://w1:8000"' "$log"
           done
           echo "20/20 failed as expected on $BASE"
+      - name: Inspect the HTTP case on the base with only the retry test added
+        run: |
+          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/base.json" | tail -1)
+          gdb -q -batch -ex run -ex 'thread apply all bt 10' --args "$bin" --exact "$HTTP_CASE" --test-threads=1
       - name: Confirm 100 of 100 retry runs pass on the clean candidate
         run: |
           git restore src/policies/regular.rs
@@ -82,8 +87,25 @@ jobs:
       - name: Policy tests
         run: |
           cargo test --locked --features cpu,ready --lib policies:: -- --test-threads=2
-      - name: HTTP router tests (serial, 16 MiB thread stack)
+      - name: HTTP router tests (one process per test)
         env:
           RUST_MIN_STACK: "16777216"
         run: |
-          cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=1
+          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/head.json" | tail -1)
+          mapfile -t tests < <("$bin" --list routers::http::router:: | sed -n 's/: test$//p')
+          [[ "${#tests[@]}" == 173 ]]
+          failures=()
+          for test in "${tests[@]}"; do
+            if "$bin" --exact "$test" --test-threads=1 > "$RUNNER_TEMP/http.log" 2>&1 && grep -Fq '1 passed; 0 failed' "$RUNNER_TEMP/http.log"; then
+              echo "PASS $test"
+            else
+              cat "$RUNNER_TEMP/http.log"
+              echo "FAILED $test"
+              failures+=("$test")
+            fi
+          done
+          echo "HTTP results: ${#tests[@]} total, ${#failures[@]} failed"
+          if [[ "${#failures[@]}" != 0 ]]; then
+            gdb -q -batch -ex run -ex 'thread apply all bt 10' --args "$bin" --exact "${failures[0]}" --test-threads=1
+            exit 1
+          fi
