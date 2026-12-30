@@ -8,29 +8,33 @@ jobs:
   retry:
     if: github.repository == 'cloris-lin/router'
     runs-on: ubuntu-latest
+    container: rust:1.95.0-bookworm
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 45
     env:
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_BUILD_JOBS: "3"
+      CARGO_INCREMENTAL: "0"
+      RUST_BACKTRACE: "1"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
       CARGO_TERM_COLOR: never
       BASE: 6e43dd58e1a12ebe499f684b245a9eaffb5614c4
       CANDIDATE: 6edfd30ddca2004f344423be156983b9bf428db7
-      HTTP_CASE: routers::http::router::tests::completion_registered_source_credits_prepared_alias_and_preserves_raw
       TEST: policies::regular::tests::cache_retry_excludes_failed_worker_until_exhaustion
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
           fetch-depth: 10
-      - uses: dtolnay/rust-toolchain@79536f047a033aa558f358128a1e991ee36b3583
-        with:
-          components: rustfmt
       - name: Install build dependencies and check formatting
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y pkg-config libssl-dev protobuf-compiler gdb
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          apt-get update -qq
+          apt-get install -y pkg-config libssl-dev protobuf-compiler jq python3 zstd
+          rustup component add rustfmt
           rustc --version
           git diff --exit-code "$CANDIDATE" HEAD -- . ':(exclude).github/workflows/router-826-retry.yml'
           git diff --check "$CANDIDATE^" "$CANDIDATE"
@@ -38,6 +42,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
           cache-on-failure: true
+          key: bookworm
       - name: Apply only the revised test to the PR base
         run: |
           git fetch --depth=1 --no-tags origin "$BASE"
@@ -66,10 +71,6 @@ jobs:
             grep -Fq 'right: "http://w1:8000"' "$log"
           done
           echo "20/20 failed as expected on $BASE"
-      - name: Inspect the HTTP case on the base with only the retry test added
-        run: |
-          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/base.json" | tail -1)
-          gdb -q -batch -ex run -ex 'thread apply all bt 10' --args "$bin" --exact "$HTTP_CASE" --test-threads=1
       - name: Confirm 100 of 100 retry runs pass on the clean candidate
         run: |
           git restore src/policies/regular.rs
@@ -87,25 +88,6 @@ jobs:
       - name: Policy tests
         run: |
           cargo test --locked --features cpu,ready --lib policies:: -- --test-threads=2
-      - name: HTTP router tests (one process per test)
-        env:
-          RUST_MIN_STACK: "16777216"
+      - name: HTTP router tests
         run: |
-          bin=$(jq -r 'select(.reason=="compiler-artifact" and .profile.test and .executable!=null) | .executable' "$RUNNER_TEMP/head.json" | tail -1)
-          mapfile -t tests < <("$bin" --list routers::http::router:: | sed -n 's/: test$//p')
-          [[ "${#tests[@]}" == 173 ]]
-          failures=()
-          for test in "${tests[@]}"; do
-            if "$bin" --exact "$test" --test-threads=1 > "$RUNNER_TEMP/http.log" 2>&1 && grep -Fq '1 passed; 0 failed' "$RUNNER_TEMP/http.log"; then
-              echo "PASS $test"
-            else
-              cat "$RUNNER_TEMP/http.log"
-              echo "FAILED $test"
-              failures+=("$test")
-            fi
-          done
-          echo "HTTP results: ${#tests[@]} total, ${#failures[@]} failed"
-          if [[ "${#failures[@]}" != 0 ]]; then
-            gdb -q -batch -ex run -ex 'thread apply all bt 10' --args "$bin" --exact "${failures[0]}" --test-threads=1
-            exit 1
-          fi
+          cargo test --locked --features cpu,ready --lib routers::http::router:: -- --test-threads=2
