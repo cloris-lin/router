@@ -11,8 +11,8 @@ env:
   CARGO_INCREMENTAL: "0"
   CARGO_NET_GIT_FETCH_WITH_CLI: "true"
   CARGO_TERM_COLOR: never
-  OLD: 6edfd30ddca2004f344423be156983b9bf428db7
-  CANDIDATE: 23eb82ddb853caaa70bf51e8468f8a14387a7b0c
+  OLD: 0cc6a5f6ae0f6f787a87cc97cc4f23e1b7be3fa8
+  CANDIDATE: 20a4a369504a77086e4750158b30443004e27760
 jobs:
   retry:
     if: github.repository == 'cloris-lin/router'
