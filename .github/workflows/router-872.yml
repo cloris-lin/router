@@ -1,0 +1,71 @@
+name: Router 872 four-worker chat verification
+on:
+  push:
+    branches: [verify/872-chat-routing]
+permissions:
+  contents: read
+env:
+  BASE: 2492f96a60966fb2104456655c3d656c46c0ce12
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_BUILD_JOBS: "3"
+  CARGO_INCREMENTAL: "0"
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+  CARGO_TERM_COLOR: never
+jobs:
+  verify:
+    if: github.repository == 'cloris-lin/router'
+    runs-on: ubuntu-latest
+    container: rust:1.95.0-bookworm
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Pin base and identify test mode
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git merge-base --is-ancestor "$BASE" HEAD
+          git diff --check "$BASE" HEAD
+          git diff --stat "$BASE" HEAD
+          if git diff --quiet "$BASE" HEAD -- src; then
+            echo "MODE=before" >> "$GITHUB_ENV"
+          else
+            echo "MODE=after" >> "$GITHUB_ENV"
+          fi
+          apt-get update -qq
+          apt-get install -y pkg-config libssl-dev protobuf-compiler python3 python3-aiohttp zstd
+          rustc --version
+          python3 --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          key: bookworm
+          cache-on-failure: true
+      - name: Build Router and run the consistent-hash integration tests
+        run: |
+          set -euo pipefail
+          cargo test --locked --features cpu,ready --test test_consistent_hash_policy | tee "$RUNNER_TEMP/policy.txt"
+          grep -E 'test result: ok\. [1-9][0-9]* passed' "$RUNNER_TEMP/policy.txt"
+          test -x target/debug/vllm-router
+      - name: Measure affinity and precedence through the chat endpoint
+        run: |
+          set -euo pipefail
+          python3 verify/bench872.py --router target/debug/vllm-router --mode "$MODE" | tee "$RUNNER_TEMP/affinity.json"
+      - name: Measure response times under controlled load
+        run: |
+          set -euo pipefail
+          python3 verify/bench872.py --router target/debug/vllm-router --mode "$MODE" --timed | tee "$RUNNER_TEMP/times.jsonl"
+      - name: Run CPU unit and binary tests for a changed implementation
+        if: env.MODE == 'after'
+        run: cargo test --locked --features cpu,ready --lib --bins -- --test-threads=2
+      - name: Check formatting and lint for a changed implementation
+        if: env.MODE == 'after'
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-features --all-targets -- -D warnings
