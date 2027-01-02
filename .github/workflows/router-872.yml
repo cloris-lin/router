@@ -33,7 +33,7 @@ jobs:
           git merge-base --is-ancestor "$BASE" HEAD
           git diff --check "$BASE" HEAD
           git diff --stat "$BASE" HEAD
-          if git diff --quiet "$BASE" HEAD -- src; then
+          if git diff --quiet "$BASE" HEAD -- src ':(exclude)src/routers/http/router/tests.rs'; then
             echo "MODE=before" >> "$GITHUB_ENV"
           else
             echo "MODE=after" >> "$GITHUB_ENV"
@@ -60,6 +60,69 @@ jobs:
         run: |
           set -euo pipefail
           python3 verify/bench872.py --router target/debug/vllm-router --mode "$MODE" --timed | tee "$RUNNER_TEMP/times.jsonl"
+      - name: Show per-field measurements on the run page
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          data = json.loads((root / "affinity.json").read_text())
+          timing = [json.loads(line) for line in (root / "times.jsonl").read_text().splitlines()]
+          assert len(timing) == 5
+          label = "Confirmed baseline behavior" if data["mode"] == "before" else "Candidate results"
+          print(f"## {label} · Chat routing with four mock workers")
+          print()
+          print("### 200 distinct IDs per input")
+          print()
+          print("| Field | First pass, W1–W4 | Follow-up, W1–W4 | IDs moved | Priority mismatches |")
+          print("|---|---|---|---:|---:|")
+          for row in timing:
+              name = row["field"]
+              counts = data["fields"][name]
+              conflicts = data["priority"].get(name, {}).get("mismatches", "—")
+              if sum(value != 0 for value in counts["first"]) == 1:
+                  conflicts = "Inconclusive"
+              print(f'| `{name}` | {counts["first"]} | {counts["follow_up"]} | {counts["changed_worker"]} | {conflicts} |')
+          print()
+          print("### Simulated service times")
+          print()
+          print("Seed 1, 200 requests in 20 s per field, 8 slots per worker and a 1 s service time. End-to-end times only.")
+          print()
+          print("| Field | Distinct IDs | W1–W4 | Median (s) | P95 (s) |")
+          print("|---|---:|---|---:|---:|")
+          for row in timing:
+              assert sum(row["workers"]) == row["requests"] == 200
+              print(f'| `{row["field"]}` | {row["distinct_ids"]} | {row["workers"]} | {row["median_s"]:.3f} | {row["p95_s"]:.3f} |')
+          print()
+          if data["mode"] == "before":
+              print("The baseline check expects all three top-level fields to collapse onto one worker. This run documents the bug.")
+          PY
+      - name: Check the three chat regressions and the header control on the typed Rust path
+        run: |
+          set -euo pipefail
+          dest=src/routers/http/router/tests.rs
+          if ! grep -Fq 'fn consistent_hash_typed_chat_user()' "$dest"; then
+            printf '\n' >> "$dest"
+            cat verify/typed_chat_872.rs >> "$dest"
+          fi
+          result="$RUNNER_TEMP/typed-chat.log"
+          status=0
+          cargo test --locked --features cpu,ready --lib consistent_hash_typed_chat_ -- --test-threads=1 > "$result" 2>&1 || status=$?
+          tail -80 "$result"
+          if [[ "$MODE" == before ]]; then
+            test "$status" -eq 101
+            grep -F '1 passed; 3 failed' "$result"
+            for field in user session_id user_id; do
+              grep -F "${field} collapsed onto one worker" "$result"
+            done
+            grep -F 'consistent_hash_typed_chat_prefers_headers_then_nested_session ... ok' "$result"
+            echo 'Confirmed all three baseline failures with the header control passing.'
+          else
+            test "$status" -eq 0
+            grep -F '4 passed; 0 failed' "$result"
+          fi
       - name: Run CPU unit and binary tests for a changed implementation
         if: env.MODE == 'after'
         run: cargo test --locked --features cpu,ready --lib --bins -- --test-threads=2

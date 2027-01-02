@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import json
 import random
+import shutil
 import statistics
 import sys
 import tempfile
@@ -73,6 +74,9 @@ def payload(field, value):
 
 
 async def experiment(args, log):
+    executable = shutil.which(args.router)
+    if not executable:
+        raise FileNotFoundError(f"Cannot find executable {args.router!r}")
     port = args.port
     base = f"http://{HOST}:{port}"
     urls = [f"http://{HOST}:{port + 1 + i}" for i in range(WORKERS)]
@@ -84,7 +88,7 @@ async def experiment(args, log):
             stack.push_async_callback(runner.cleanup)
             await web.TCPSite(runner, HOST, port + 1 + i).start()
         proc = await asyncio.create_subprocess_exec(
-            str(Path(args.router).resolve()), "--host", HOST, "--port", str(port),
+            str(Path(executable).resolve()), "--host", HOST, "--port", str(port),
             "--prometheus-port", str(port + 9), "--policy", "consistent_hash",
             "--log-level", "error", "--worker-urls", *urls, stdout=log, stderr=log,
         )
@@ -141,7 +145,11 @@ async def experiment(args, log):
         async def sweep(field, repeat, lower=()):
             counters[:] = [0] * WORKERS
             calls = []
-            for i in range(USERS):
+            # Same ordering would let round robin mimic affinity when USERS % WORKERS == 0.
+            ids = list(range(USERS))
+            if repeat:
+                random.Random(872 + len(lower)).shuffle(ids)
+            for i in ids:
                 headers, fields = payload(field, f"customer-{i:04d}")
                 for subordinate in lower:
                     _, extra = payload(subordinate, f"other-{subordinate}-{USERS-i:04d}")
@@ -149,7 +157,10 @@ async def experiment(args, log):
                 # A constant first prompt rules out distribution by message content.
                 prompt = "hello" if not repeat else f"different follow-up {i}"
                 calls.append(ask(headers, fields, prompt))
-            routes = await asyncio.gather(*calls)
+            observed = await asyncio.gather(*calls)
+            routes = [None] * USERS
+            for uid, worker in zip(ids, observed):
+                routes[uid] = worker
             if counters != [routes.count(i) for i in range(WORKERS)] or sum(counters) != USERS:
                 raise RuntimeError(f"{field}: worker counts disagree with returned IDs: {counters}")
             return routes, counters.copy()
@@ -181,7 +192,7 @@ async def experiment(args, log):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--router", required=True)
+    parser.add_argument("--router", default="vllm-router")
     parser.add_argument("--mode", choices=("before", "after"), required=True)
     parser.add_argument("--port", type=int, default=21800)
     parser.add_argument("--timed", action="store_true")
